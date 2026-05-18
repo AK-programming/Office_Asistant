@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>Office Assistant - Select Option</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            font-family: 'Arial Black', Arial, sans-serif;
+        }
+
+        .home-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: url('assets/images/2_page_Background.png') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Header Section */
+        
+        .header-section {
+            position: absolute;
+            top: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .title-banner {
+            background: #2c2c2c;
+            color: white;
+            padding: 30px 100px;
+            border-radius: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .title-banner h1 {
+            font-size: 90px;
+            font-weight: 900;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        .subtitle-banner {
+            background: rgba(255, 255, 255, 0.85);
+            color: #000;
+            padding: 25px 80px;
+            border-radius: 50px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .subtitle-banner h2 {
+            font-size: 56px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Options Container */
+        .options-container {
+            display: flex;
+            gap: 200px;
+            margin-top: 320px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.75);
+            width: 480px;
+            height: 520px;
+            border-radius: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            padding: 50px;
+        }
+
+        .option-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .option-card:active {
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        .option-icon {
+            width: 280px;
+            height: 280px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .option-card:hover .option-icon {
+            transform: scale(1.15);
+        }
+
+        .option-label {
+            font-size: 52px;
+            font-weight: 900;
+            color: #000;
+            text-transform: capitalize;
+            letter-spacing: 2px;
+        }
+
+        /* Footer Logos */
+        .footer-logos {
+            position: absolute;
+            bottom: 90px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 60px;
+        }
+
+        .footer-logo {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            opacity: 0.9;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Ripple Effect */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(0);
+            animation: ripple-animation 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Fade out transition */
+        .fade-out {
+            animation: fadeOut 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* ── Bottom Info Bar (Date / Time / Weather) ── */
+        .info-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 60px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+        }
+
+        .info-item .icon { font-size: 32px; }
+
+        .info-item .label {
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.55);
+            display: block;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .info-item .value {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .info-divider {
+            width: 1px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="home-container" id="homeContainer">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="title-banner">
+                <h1>OFFICE ASSISTANT</h1>
+            </div>
+            <div class="subtitle-banner">
+                <h2>PLEASE SELECT AN OPTION</h2>
+            </div>
+        </div>
+
+        <!-- Options Container -->
+        <div class="options-container">
+            <!-- Voice Assistant Option -->
+            <div class="option-card" id="voiceCard">
+                <img src="assets/images/2_page_voice.png" alt="Voice Assistant" class="option-icon">
+                <div class="option-label">Voice Assistant</div>
+            </div>
+
+            <!-- Touch Assistant Option -->
+            <div class="option-card" id="touchCard">
+                <img src="assets/images/2_page_touch.png" alt="Touch Assistant" class="option-icon">
+                <div class="option-label">Touch Assistant</div>
+            </div>
+        </div>
+
+       
+
+        <!-- Bottom Info Bar -->
+        <div class="info-bar">
+            <div class="info-item">
+                <span class="icon">🕐</span>
+                <div>
+                    <span class="label">Time</span>
+                    <span class="value" id="liveTime">--:--</span>
+                </div>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-item">
+                <span class="icon">📅</span>
+                <div>
+                    <span class="label">Date</span>
+                    <span class="value" id="liveDate">Loading...</span>
+                </div>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-item">
+                <span class="icon">🌤️</span>
+                <div>
+                    <span class="label">Peshawar Weather</span>
+                    <span class="value" id="liveWeather">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/navigation.js"></script>
+    <script>
+        // Add ripple effect on click
+        function createRipple(event, element) {
+            const ripple = document.createElement('span');
+            ripple.classList.add('ripple');
+            
+            const rect = element.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = event.clientX - rect.left - size / 2 + 'px';
+            ripple.style.top = event.clientY - rect.top - size / 2 + 'px';
+            ripple.style.position = 'absolute';
+            
+            element.style.position = 'relative';
+            element.style.overflow = 'hidden';
+            element.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        // Voice Assistant Card Click
+        document.getElementById('voiceCard').addEventListener('click', function(e) {
+            createRipple(e, this);
+            setTimeout(() => {
+                document.getElementById('homeContainer').classList.add('fade-out');
+                setTimeout(() => {
+                    navigateTo('3_voice_chat.html');
+                }, 500);
+            }, 300);
+        });
+
+        // Touch Assistant Card Click (Text Assistant)
+        document.getElementById('touchCard').addEventListener('click', function(e) {
+            createRipple(e, this);
+            setTimeout(() => {
+                document.getElementById('homeContainer').classList.add('fade-out');
+                setTimeout(() => {
+                    navigateTo('4_language_select.html');
+                }, 500);
+            }, 300);
+        });
+
+        // Add fade-in animation on page load
+        window.addEventListener('load', () => {
+            document.body.style.animation = 'fadeIn 0.5s ease-in';
+        });
+
+        // ── Live Clock ──
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('liveTime').textContent =
+                now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('liveDate').textContent =
+                now.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // ── Weather (Open-Meteo API — free, no key) ──
+        async function fetchWeather() {
+            try {
+                const res = await fetch(
+                    'https://api.open-meteo.com/v1/forecast?latitude=34.0151&longitude=71.5249&current=temperature_2m,weather_code&timezone=Asia/Karachi'
+                );
+                const data = await res.json();
+                const temp = Math.round(data.current.temperature_2m);
+                const code = data.current.weather_code;
+                const descriptions = {
+                    0: 'Clear Sky', 1: 'Mostly Clear', 2: 'Partly Cloudy', 3: 'Overcast',
+                    45: 'Foggy', 48: 'Rime Fog', 51: 'Light Drizzle', 53: 'Drizzle',
+                    55: 'Heavy Drizzle', 61: 'Light Rain', 63: 'Rain', 65: 'Heavy Rain',
+                    71: 'Light Snow', 73: 'Snow', 75: 'Heavy Snow', 80: 'Rain Showers',
+                    81: 'Moderate Showers', 82: 'Heavy Showers', 95: 'Thunderstorm',
+                    96: 'Thunderstorm + Hail', 99: 'Heavy Thunderstorm'
+                };
+                document.getElementById('liveWeather').textContent = `${temp}°C — ${descriptions[code] || 'Unknown'}`;
+            } catch (e) {
+                document.getElementById('liveWeather').textContent = 'Unavailable';
+            }
+        }
+        fetchWeather();
+        setInterval(fetchWeather, 600000);
+    </script>
+</body>
+</html>

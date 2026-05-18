@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>BSc Interim Transcript - Office Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1920px;
+            height: 1080px;
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Back Button */
+        .back-button {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            background-color: #c98753;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 20px 50px;
+            font-size: 42px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        .back-button:hover {
+            background-color: #b5773f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .back-button:active {
+            transform: translateY(-1px);
+        }
+
+        .back-arrow {
+            font-size: 48px;
+            line-height: 1;
+        }
+
+        /* Content Container */
+        .content-container {
+            padding: 140px 80px 60px 80px;
+            max-width: 1800px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Ribbon Header */
+        .ribbon-header {
+            position: relative;
+            background: linear-gradient(135deg, #6b4f3a 0%, #5a3f2d 50%, #4a3224 100%);
+            color: white;
+            padding: 25px 50px;
+            margin-bottom: 30px;
+            display: inline-block;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .ribbon-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -40px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 43px 0 43px 40px;
+            border-color: transparent transparent transparent #4a3224;
+        }
+
+        .ribbon-header h1 {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            margin-bottom: 25px;
+            font-size: 22px;
+            line-height: 1.5;
+        }
+
+        .intro-section p {
+            font-style: italic;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .intro-section ul {
+            list-style: disc;
+            margin-left: 35px;
+        }
+
+        .intro-section ul ul {
+            list-style: circle;
+            margin-left: 35px;
+            margin-top: 5px;
+        }
+
+        .intro-section li {
+            margin-bottom: 5px;
+        }
+
+        /* Instructions Section */
+        .instructions-section {
+            flex: 1;
+        }
+
+        .instructions-section h2 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            margin-bottom: 20px;
+            font-size: 22px;
+            line-height: 1.5;
+        }
+
+        .step-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .step ul {
+            list-style: disc;
+            margin-left: 35px;
+            margin-top: 5px;
+        }
+
+        .step li {
+            margin-bottom: 5px;
+        }
+
+        .step ol {
+            margin-left: 35px;
+            margin-top: 8px;
+        }
+
+        .step ol li {
+            margin-bottom: 8px;
+        }
+
+        .note {
+            font-style: italic;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .note strong {
+            font-weight: bold;
+        }
+
+        .subsection {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Back Button -->
+    <button class="back-button" onclick="goBack()">
+        <span class="back-arrow">⬅</span>
+        <span>Back</span>
+    </button>
+
+    <!-- Content Container -->
+    <div class="content-container">
+        <!-- Ribbon Header -->
+        <div class="ribbon-header">
+            <h1>MSC INTERIM TRANSCRIPT</h1>
+        </div>
+
+        <!-- Introduction Section -->
+        <div class="intro-section">
+            <p>Please note that the processing time for the Master's level transcript is longer than the Bachelor's due
+                to additional verification steps.</p>
+            <ul>
+                <li><strong>Processing Time:</strong> 3 Working Day</li>
+                <li><strong>Charges:</strong>
+                    <ul>
+                        <li>Ordinary: Rs. 1000/-</li>
+                        <li>Urgent: Rs. 1500/-</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Instructions Section -->
+        <div class="instructions-section">
+            <h2>STEP-BY-STEP INSTRUCTIONS:</h2>
+
+            <!-- Step 1 -->
+            <div class="step">
+
+                <div><strong>Step 1:</strong> Prepare Your Documents Log in to the University CMS (Campus Management
+                    System) and generate your Fee Challan. You will need to print:</div>
+                <ul>
+                    <li>The Application Form.</li>
+                    <li>The Fee Deposited Receipt (Challan).</li>
+                </ul>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+
+                <div><strong>step 2:</strong> Visit the Student Service Center (SSC). Submit your completed Application
+                    Form along with the paid Fee Receipt.</div>
+            </div>
+
+            <!-- Note -->
+            <div class="note">
+                <strong>Note:</strong> Ensure your fee receipt matches the category you are applying for (Ordinary vs.
+                Urgent).
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step">
+
+                <div><strong>Step 3:</strong> (Internal) Once submitted, your application goes through the following
+                    internal verification steps (you do not need to do anything during this time):</div>
+                <ol>
+                    <li><span class="subsection">Secrecy Section:</span> Your results, name, and grades are strictly
+                        checked and verified against the Maintained Register. The document is then prepared
+                        and double-checked by officers.</li>
+                    <li><span class="subsection">Controller of Examinations:</span> The final document is sent for the
+                        Controller's official signature.</li>
+                </ol>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="step">
+
+                <div><strong>Step 4:</strong> After the processing time (3 working day) is complete, return to the
+                    Student Service Center (SSC) to collect your signed MSc Interim Transcript.</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/navigation.js"></script>
+    <script>
+        // Touch feedback for back button
+        const backButton = document.querySelector('.back-button');
+        backButton.addEventListener('touchstart', function () {
+            this.style.opacity = '0.8';
+        });
+        backButton.addEventListener('touchend', function () {
+            this.style.opacity = '1';
+        });
+    </script>
+</body>
+
+</html>

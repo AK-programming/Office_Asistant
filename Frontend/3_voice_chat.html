@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>AI Chatbot - Voice Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .chat-container {
+            width: 100%;
+            height: 100%;
+            background: url('assets/images/3_page_background.jpg') center/cover no-repeat;
+            display: flex;
+            position: relative;
+        }
+
+        /* Back Button */
+        .back-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(138, 108, 190, 0.9);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 28px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+        }
+
+        .back-button:hover {
+            background: rgba(138, 108, 190, 1);
+            transform: translateX(-5px);
+        }
+
+        /* Header */
+        .header {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(139, 105, 90, 0.95);
+            color: white;
+            padding: 14px 48px;
+            border-radius: 30px;
+            z-index: 300;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        /* Left Panel - Chatbot */
+        .chatbot-panel {
+            width: 45%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 60px;
+            padding-top: 180px;
+            gap: 50px;
+            background: transparent;
+        }
+
+        .bot-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 40px;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            min-height: 600px;
+            justify-content: center;
+            width: 520px;
+        }
+
+        .bot-avatar-container {
+            position: relative;
+            width: 380px;
+            height: 380px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 50%;
+            padding: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .bot-avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        /* subtle dots under the card */
+        .status-dots {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .status-dots span {
+            width: 14px;
+            height: 14px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            opacity: 0.9;
+        }
+
+        /* Pulse animation for listening */
+        .pulse-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 5px solid rgba(138, 108, 190, 0.6);
+            opacity: 0;
+        }
+
+        .listening .pulse-ring {
+            animation: pulse 1.5s ease-out infinite;
+        }
+
+        .speaking .pulse-ring {
+            animation: pulse 1s ease-out infinite;
+            border-color: rgba(255, 99, 132, 0.6);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        .bot-status {
+            text-align: center;
+        }
+
+        .bot-status h2 {
+            font-size: 52px;
+            font-weight: 900;
+            color: #2c2c2c;
+            letter-spacing: 3px;
+        }
+
+        /* ── Two hold-to-speak buttons ── */
+        .control-buttons {
+            display: flex;
+            gap: 28px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .control-button {
+            padding: 28px 0;
+            width: 306px;          /* 306 × 2 + 28 gap ≈ 640px original width */
+            font-size: 32px;
+            font-weight: 700;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            color: white;
+            user-select: none;     /* prevent text highlight on hold */
+            -webkit-user-select: none;
+        }
+
+        #btn-en {
+            background: linear-gradient(135deg, #ff6b6b, #ff4757);
+            box-shadow: 0 10px 30px rgba(255, 99, 132, 0.4);
+        }
+
+        #btn-ur {
+            background: linear-gradient(135deg, #28c76f, #20a756);
+            box-shadow: 0 10px 30px rgba(40, 199, 111, 0.4);
+            font-family: 'Noto Nastaliq Urdu', 'Arial', serif;
+        }
+
+        .control-button:hover:not(:disabled) {
+            transform: translateY(-5px);
+        }
+
+        #btn-en:hover:not(:disabled) {
+            box-shadow: 0 15px 40px rgba(255, 99, 132, 0.5);
+        }
+
+        #btn-ur:hover:not(:disabled) {
+            box-shadow: 0 15px 40px rgba(40, 199, 111, 0.5);
+        }
+
+        .control-button.recording {
+            transform: scale(0.96);
+            filter: brightness(0.85);
+            box-shadow: none !important;
+        }
+
+        .control-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Right Panel - Conversation */
+        .conversation-panel {
+            width: 55%;
+            height: 100%;
+            background: rgba(230, 230, 230, 0.95);
+            display: flex;
+            flex-direction: column;
+            padding: 180px 60px 60px;
+        }
+
+        .conversation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #888;
+            position: relative;
+        }
+
+        .conversation-header::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: -10px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            clip-path: polygon(100% 0, 0 50%, 100% 100%);
+        }
+
+        .conversation-header h3 {
+            font-size: 42px;
+            color: #2c2c2c;
+            font-weight: 700;
+            margin-left: 80px;
+        }
+
+        .clear-btn {
+            background: rgba(139, 105, 90, 0.9);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 28px;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .clear-btn:hover {
+            background: rgba(139, 105, 90, 1);
+            transform: translateY(-3px);
+        }
+
+        .conversation-list {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            padding: 20px 30px;
+            border-radius: 20px;
+            max-width: 80%;
+            animation: slideIn 0.3s ease-out;
+            word-wrap: break-word;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            background: rgba(139, 105, 90, 0.8);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+            border-radius: 20px 20px 5px 20px;
+        }
+
+        .message.bot {
+            background: white;
+            color: #2c2c2c;
+            border-radius: 20px 20px 20px 5px;
+        }
+
+        .message-role {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            opacity: 0.8;
+        }
+
+        .message-text {
+            font-size: 26px;
+            line-height: 1.5;
+        }
+
+        /* Scrollbar */
+        .conversation-list::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .conversation-list::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        .conversation-list::-webkit-scrollbar-thumb {
+            background: rgba(139, 105, 90, 0.6);
+            border-radius: 10px;
+        }
+
+        .conversation-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 105, 90, 0.8);
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            color: #888;
+            font-size: 28px;
+            margin-top: 100px;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+
+        <!-- Back Button -->
+        <button class="back-button" onclick="goBackVoiceChat()">
+            ← Back
+        </button>
+
+        <script src="assets/js/navigation.js"></script>
+
+        <!-- Header -->
+        <div class="header">
+            <h1>COMMUNICATE WITH AI CHATBOT</h1>
+        </div>
+
+        <!-- Left Panel: Chatbot -->
+        <div class="chatbot-panel">
+            <div class="bot-card">
+                <div class="bot-avatar-container" id="botAvatarContainer">
+                    <img src="assets/images/3_page_listening.png" alt="Bot Avatar" class="bot-avatar" id="botAvatar">
+                    <div class="pulse-ring"></div>
+                </div>
+
+                <div class="bot-status">
+                    <h2 id="statusText">Ready</h2>
+                </div>
+                <div class="status-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Two hold-to-speak buttons -->
+            <div class="control-buttons">
+                <button class="control-button" id="btn-en">Hold &amp; Speak English</button>
+                <button class="control-button" id="btn-ur">پکڑیں اور اردو بولیں</button>
+            </div>
+        </div>
+
+        <!-- Right Panel: Conversation -->
+        <div class="conversation-panel">
+            <div class="conversation-header">
+                <h3>Your Conversation</h3>
+                <button class="clear-btn" id="clearBtn">Clear</button>
+            </div>
+
+            <div class="conversation-list" id="conversationList">
+                <div class="empty-state">Start speaking to begin conversation...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ── DOM references ──────────────────────────────────────────────
+        const botAvatar          = document.getElementById('botAvatar');
+        const botAvatarContainer = document.getElementById('botAvatarContainer');
+        const statusText         = document.getElementById('statusText');
+        const conversationList   = document.getElementById('conversationList');
+        const clearBtn           = document.getElementById('clearBtn');
+        const btnEn              = document.getElementById('btn-en');
+        const btnUr              = document.getElementById('btn-ur');
+
+        // ── State ───────────────────────────────────────────────────────
+        const RASA_URL = 'https://rasa-chatbot-production-c53e.up.railway.app/process_audio';
+
+        let mediaRecorder  = null;
+        let audioChunks    = [];
+        let currentLang    = 'en';
+        let isProcessing   = false;   // prevent overlapping requests
+
+        // ── Avatar / state helpers (unchanged from original) ────────────
+        const AVATAR = {
+            listening : 'assets/images/3_page_listening.png',
+            speaking  : 'assets/images/3_page_speaking.png'
+        };
+
+        function setUIState(state) {
+            botAvatarContainer.classList.remove('listening', 'speaking');
+
+            switch (state) {
+                case 'ready':
+                    botAvatar.src          = AVATAR.listening;
+                    statusText.textContent = 'Ready';
+                    setButtonsDisabled(false);
+                    break;
+
+                case 'listening':
+                    botAvatar.src          = AVATAR.listening;
+                    statusText.textContent = currentLang === 'en' ? 'Listening.......' : 'سن رہا ہوں...';
+                    botAvatarContainer.classList.add('listening');
+                    setButtonsDisabled(true);
+                    break;
+
+                case 'processing':
+                    botAvatar.src          = AVATAR.listening;
+                    statusText.textContent = 'Processing.......';
+                    break;
+
+                case 'speaking':
+                    botAvatar.src          = AVATAR.speaking;
+                    statusText.textContent = 'Speaking.......';
+                    botAvatarContainer.classList.add('speaking');
+                    break;
+            }
+        }
+
+        function setButtonsDisabled(disabled) {
+            btnEn.disabled = disabled;
+            btnUr.disabled = disabled;
+        }
+
+        // ── Microphone init ─────────────────────────────────────────────
+        async function initAudio() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+
+                mediaRecorder.ondataavailable = e => {
+                    if (e.data && e.data.size > 0) audioChunks.push(e.data);
+                };
+
+                mediaRecorder.onstop = async () => {
+                    const blob = new Blob(audioChunks, { type: 'audio/wav' });
+                    audioChunks = [];
+                    await sendAudio(blob);
+                };
+            } catch (err) {
+                console.error('Microphone error:', err);
+                alert('Microphone access denied or unavailable.');
+            }
+        }
+
+        initAudio();
+
+        // ── Hold-to-speak logic ─────────────────────────────────────────
+        function startRecording(lang, btn) {
+            if (!mediaRecorder || mediaRecorder.state === 'recording' || isProcessing) return;
+
+            currentLang  = lang;
+            audioChunks  = [];
+            mediaRecorder.start();
+            btn.classList.add('recording');
+            setUIState('listening');
+        }
+
+        function stopRecording() {
+            if (!mediaRecorder || mediaRecorder.state !== 'recording') return;
+
+            btnEn.classList.remove('recording');
+            btnUr.classList.remove('recording');
+            mediaRecorder.stop();
+            setUIState('processing');
+        }
+
+        // Mouse events
+        btnEn.addEventListener('mousedown',  () => startRecording('en', btnEn));
+        btnUr.addEventListener('mousedown',  () => startRecording('ur', btnUr));
+        btnEn.addEventListener('mouseup',    stopRecording);
+        btnUr.addEventListener('mouseup',    stopRecording);
+        btnEn.addEventListener('mouseleave', stopRecording);
+        btnUr.addEventListener('mouseleave', stopRecording);
+
+        // Touch events (for touch screens)
+        btnEn.addEventListener('touchstart', (e) => { e.preventDefault(); startRecording('en', btnEn); }, { passive: false });
+        btnUr.addEventListener('touchstart', (e) => { e.preventDefault(); startRecording('ur', btnUr); }, { passive: false });
+        btnEn.addEventListener('touchend',   stopRecording);
+        btnUr.addEventListener('touchend',   stopRecording);
+
+        // ── Send audio to Rasa API ──────────────────────────────────────
+        async function sendAudio(audioBlob) {
+            isProcessing = true;
+            setButtonsDisabled(true);
+
+            const formData = new FormData();
+            formData.append('audio',    audioBlob, 'recording.wav');
+            formData.append('language', currentLang);
+
+            try {
+                const response = await fetch(RASA_URL, {
+                    method : 'POST',
+                    body   : formData
+                });
+
+                if (!response.ok) throw new Error(`Server error: ${response.status}`);
+
+                const data = await response.json();
+
+                // Show messages
+                addMessage('user', data.user_text);
+                addMessage('bot',  data.bot_text);
+
+                // Play audio response
+                playAudio(data.audio_base64);
+
+            } catch (error) {
+                console.error('Rasa API error:', error);
+                const errorMsg = currentLang === 'ur'
+                    ? 'معذرت، سرور سے رابطہ نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔'
+                    : 'Sorry, could not connect to the server. Please try again.';
+                addMessage('bot', errorMsg);
+                isProcessing = false;
+                setUIState('ready');
+            }
+        }
+
+        // ── Play audio response (unchanged behaviour) ───────────────────
+        function playAudio(base64Audio) {
+            setUIState('speaking');
+            const audio = new Audio('data:audio/mp3;base64,' + base64Audio);
+            audio.onended = () => {
+                isProcessing = false;
+                setUIState('ready');
+            };
+            audio.onerror = () => {
+                isProcessing = false;
+                setUIState('ready');
+            };
+            audio.play();
+        }
+
+        // ── Add message to conversation panel (unchanged) ───────────────
+        function addMessage(role, text) {
+            const emptyState = conversationList.querySelector('.empty-state');
+            if (emptyState) emptyState.remove();
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role}`;
+
+            const roleDiv = document.createElement('div');
+            roleDiv.className = 'message-role';
+            roleDiv.textContent = role === 'user' ? 'You' : 'Assistant';
+
+            const textDiv = document.createElement('div');
+            textDiv.className = 'message-text';
+            textDiv.textContent = text;
+
+            messageDiv.appendChild(roleDiv);
+            messageDiv.appendChild(textDiv);
+
+            conversationList.appendChild(messageDiv);
+            conversationList.scrollTop = conversationList.scrollHeight;
+        }
+
+        // ── Clear button (unchanged) ────────────────────────────────────
+        clearBtn.addEventListener('click', function () {
+            if (conversationList.querySelectorAll('.message').length > 0) {
+                if (confirm('Clear conversation history?')) {
+                    conversationList.innerHTML = '<div class="empty-state">Start speaking to begin conversation...</div>';
+                }
+            }
+        });
+
+        // ── Back button (unchanged) ─────────────────────────────────────
+        function goBackVoiceChat() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+            }
+            if (typeof goBack !== 'undefined') {
+                goBack();
+            } else {
+                window.location.href = '2_home.htm';
+            }
+        }
+
+        // ── Init ────────────────────────────────────────────────────────
+        setUIState('ready');
+        console.log('Voice Chat interface initialized');
+    </script>
+</body>
+</html>

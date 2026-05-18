@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>Welcome - Smart Office Assistant</title>
+    <link rel="icon" type="image/png" href="assets/images/1_page_left.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .welcome-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: url('assets/images/1_page_background.png') center/cover no-repeat;
+        }
+
+        /* Semi-transparent overlay for better text readability */
+        .welcome-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Top Logos Container */
+        .logos-container {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 60px;
+            z-index: 10;
+        }
+
+        .logo-left, .logo-right {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Welcome Text Container */
+        .welcome-text {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 60px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .welcome-text h1 {
+            font-size: 140px;
+            font-weight: 900;
+            color: #000000;
+            margin-bottom: 40px;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+
+        .welcome-text h2 {
+            font-size: 80px;
+            font-weight: 900;
+            color: #000000;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.5s ease-out forwards;
+        }
+
+        /* ── Bottom Info Bar (Date / Time / Weather) ── */
+        .info-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 60px;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            animation: fadeIn 1.5s ease-out 0.5s both;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #fff;
+            font-size: 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .info-item .icon {
+            font-size: 36px;
+        }
+
+        .info-item .label {
+            font-size: 18px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.6);
+            display: block;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .info-item .value {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .info-divider {
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container" id="welcomeContainer">
+        <!-- Top Logos -->
+        <div class="logos-container">
+            <img src="assets/images/1_page_left.png" alt="UET Logo" class="logo-left">
+            <img src="assets/images/1_page_right.png" alt="Project Logo" class="logo-right">
+        </div>
+
+        <!-- Welcome Text -->
+        <div class="welcome-text">
+            <h1>WELCOME<br>TO</h1>
+            <h2>UNIVERSITY OF ENGINEERING &<br>TECHNOLOGY, PESHAWAR</h2>
+        </div>
+
+        <!-- Bottom Info Bar -->
+        <div class="info-bar">
+            <div class="info-item">
+                <span class="icon">🕐</span>
+                <div>
+                    <span class="label">Time</span>
+                    <span class="value" id="liveTime">--:--</span>
+                </div>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-item">
+                <span class="icon">📅</span>
+                <div>
+                    <span class="label">Date</span>
+                    <span class="value" id="liveDate">Loading...</span>
+                </div>
+            </div>
+            <div class="info-divider"></div>
+            <div class="info-item">
+                <span class="icon">🌤️</span>
+                <div>
+                    <span class="label">Peshawar Weather</span>
+                    <span class="value" id="liveWeather">Loading...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ── Live Clock ──
+        function updateClock() {
+            const now = new Date();
+            // Time
+            document.getElementById('liveTime').textContent =
+                now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            // Date
+            document.getElementById('liveDate').textContent =
+                now.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // ── Weather (Open-Meteo API — free, no key needed) ──
+        async function fetchWeather() {
+            try {
+                // Peshawar coordinates: 34.0151°N, 71.5249°E
+                const res = await fetch(
+                    'https://api.open-meteo.com/v1/forecast?latitude=34.0151&longitude=71.5249&current=temperature_2m,weather_code&timezone=Asia/Karachi'
+                );
+                const data = await res.json();
+                const temp = Math.round(data.current.temperature_2m);
+                const code = data.current.weather_code;
+                const desc = getWeatherDescription(code);
+                document.getElementById('liveWeather').textContent = `${temp}°C — ${desc}`;
+            } catch (e) {
+                document.getElementById('liveWeather').textContent = 'Unavailable';
+            }
+        }
+
+        function getWeatherDescription(code) {
+            const descriptions = {
+                0: 'Clear Sky', 1: 'Mostly Clear', 2: 'Partly Cloudy', 3: 'Overcast',
+                45: 'Foggy', 48: 'Rime Fog', 51: 'Light Drizzle', 53: 'Drizzle',
+                55: 'Heavy Drizzle', 61: 'Light Rain', 63: 'Rain', 65: 'Heavy Rain',
+                71: 'Light Snow', 73: 'Snow', 75: 'Heavy Snow', 80: 'Rain Showers',
+                81: 'Moderate Showers', 82: 'Heavy Showers', 95: 'Thunderstorm',
+                96: 'Thunderstorm + Hail', 99: 'Heavy Thunderstorm'
+            };
+            return descriptions[code] || 'Unknown';
+        }
+
+        fetchWeather();
+        setInterval(fetchWeather, 600000); // Refresh weather every 10 minutes
+
+        // ── Auto-redirect to home page after 10 seconds ──
+        setTimeout(() => {
+            document.getElementById('welcomeContainer').classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = '2_home.htm';
+            }, 500);
+        }, 10000);
+    </script>
+</body>
+</html>

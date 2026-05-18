@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>پشتو - ژر راځی</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            width: 1920px;
+            height: 1080px;
+            overflow: hidden;
+            font-family: 'Noto Nastaliq Urdu', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .icon {
+            font-size: 120px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 72px;
+            color: #e94560;
+            margin-bottom: 30px;
+            letter-spacing: 4px;
+        }
+
+        p {
+            font-size: 42px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 60px;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            background: #e94560;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 25px 80px;
+            font-size: 38px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.4);
+        }
+
+        .back-button:hover {
+            background: #d63651;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(233, 69, 96, 0.5);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">🚧</div>
+        <h1>ژر راځی</h1>
+        <p>دا پاڼه د جوړولو په حال کې ده<br>مهرباني وکړئ وروسته بیا وګورئ</p>
+        <button class="back-button" onclick="goBack()">➡ واپس</button>
+    </div>
+
+    <script src="assets/js/navigation.js"></script>
+    <script>
+        // Touch feedback
+        const btn = document.querySelector('.back-button');
+        btn.addEventListener('touchstart', function() { this.style.opacity = '0.8'; });
+        btn.addEventListener('touchend', function() { this.style.opacity = '1'; });
+    </script>
+</body>
+</html>

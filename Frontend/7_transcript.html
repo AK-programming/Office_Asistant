@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transcript - Office Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1920px;
+            height: 1080px;
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Back Button */
+        .back-button {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            background-color: #c98753;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 20px 50px;
+            font-size: 42px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .back-button:hover {
+            background-color: #b5773f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+
+        .back-button:active {
+            transform: translateY(-1px);
+        }
+
+        .back-arrow {
+            font-size: 48px;
+            line-height: 1;
+        }
+
+        /* Main Container */
+        .main-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 120px;
+        }
+
+        /* Ribbon Header */
+        .ribbon-header {
+            position: relative;
+            background: linear-gradient(135deg, #d89a6a 0%, #c98753 50%, #b5773f 100%);
+            color: white;
+            padding: 35px 100px;
+            margin-bottom: 80px;
+            display: inline-block;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .ribbon-header::before,
+        .ribbon-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        .ribbon-header::before {
+            left: -50px;
+            border-width: 53px 50px 53px 0;
+            border-color: transparent #d89a6a transparent transparent;
+        }
+
+        .ribbon-header::after {
+            right: -50px;
+            border-width: 53px 0 53px 50px;
+            border-color: transparent transparent transparent #b5773f;
+        }
+
+        .ribbon-header h1 {
+            font-size: 68px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            margin: 0;
+        }
+
+        /* Grid Container */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 60px;
+            width: 100%;
+            max-width: 1600px;
+            padding: 0 100px;
+        }
+
+        /* Transcript Button */
+        .transcript-button {
+            background-color: white;
+            border: 6px solid #000;
+            border-radius: 40px;
+            font-size: 42px;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 50px 40px;
+            line-height: 1.4;
+            min-height: 250px;
+        }
+
+        .transcript-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            border-color: #c98753;
+            background-color: #fff9f5;
+        }
+
+        .transcript-button:active {
+            transform: translateY(-2px);
+        }
+
+        /* Touch feedback */
+        .transcript-button.pressed {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <button class="back-button" onclick="goBack()">
+        <span class="back-arrow">⬅</span>
+        <span>Back</span>
+    </button>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Ribbon Header -->
+        <div class="ribbon-header">
+            <h1>TRANSCRIPT</h1>
+        </div>
+
+        <!-- Grid Container -->
+        <div class="grid-container">
+            <!-- Row 1: BSc Interim Transcript -->
+            <button class="transcript-button" onclick="selectTranscript('7_BSc_Interim_Transcript.html')">
+                BSc Interim<br>Transcript
+            </button>
+            <!-- Row 1: MSc Interim Transcript -->
+            <button class="transcript-button" onclick="selectTranscript('7_MSc_Interim_Transcript.html')">
+                MSc Interim<br>Transcript
+            </button>
+            <!-- Row 1: PHD Interim Transcript -->
+            <button class="transcript-button" onclick="selectTranscript('7_PHD_Interim_Transcript.html')">
+                PHD Interim<br>Transcript
+            </button>
+
+            <!-- Row 2: BSc Final Transcript -->
+            <button class="transcript-button" onclick="selectTranscript('7_BSc_Final_Transcript.html')">
+                BSc Final<br>Transcript
+            </button>
+            <!-- Row 2: MSc Final Transcript -->
+            <button class="transcript-button" onclick="selectTranscript('7_MSc_Final_Transcript.html')">
+                MSc Final<br>Transcript
+            </button>
+            <!-- Row 2: PHD Final Transcript -->
+            <button class="transcript-button" onclick="selectTranscript('7_PHD_Final_Transcript.html')">
+                PHD Final<br>Transcript
+            </button>
+        </div>
+    </div>
+
+    <script src="assets/js/navigation.js"></script>
+    <script>
+        function selectTranscript(transcriptPage) {
+            window.location.href = transcriptPage;
+        }
+
+        // Touch feedback for buttons
+        document.querySelectorAll('.transcript-button').forEach(button => {
+            button.addEventListener('touchstart', function() {
+                this.classList.add('pressed');
+            });
+            
+            button.addEventListener('touchend', function() {
+                this.classList.remove('pressed');
+            });
+            
+            button.addEventListener('touchcancel', function() {
+                this.classList.remove('pressed');
+            });
+        });
+
+        // Touch feedback for back button
+        const backButton = document.querySelector('.back-button');
+        backButton.addEventListener('touchstart', function() {
+            this.style.opacity = '0.8';
+        });
+        backButton.addEventListener('touchend', function() {
+            this.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>

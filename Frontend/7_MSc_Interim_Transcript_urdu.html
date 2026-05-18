@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>ایم ایس سی عبوری ٹرانسکرپٹ - آفس اسسٹنٹ</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            width: 1920px; height: 1080px;
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+        .back-button {
+            position: absolute; top: 40px; right: 40px;
+            background-color: #c98753; color: white;
+            border: none; border-radius: 20px;
+            padding: 20px 50px; font-size: 42px; font-weight: bold;
+            cursor: pointer; display: flex; align-items: center; gap: 20px;
+            transition: all 0.3s; box-shadow: 0 6px 20px rgba(0,0,0,0.2); z-index: 100;
+        }
+        .back-button:hover { background-color: #b5773f; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.25); }
+        .back-button:active { transform: translateY(-1px); }
+        .back-arrow { font-size: 48px; line-height: 1; }
+        .content-container {
+            padding: 140px 80px 60px 80px;
+            max-width: 1800px; margin: 0 auto;
+            height: 100%; display: flex; flex-direction: column;
+        }
+        .ribbon-header {
+            position: relative;
+            background: linear-gradient(135deg, #6b4f3a 0%, #5a3f2d 50%, #4a3224 100%);
+            color: white; padding: 25px 50px; margin-bottom: 30px;
+            display: inline-block; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        .ribbon-header::after {
+            content: ''; position: absolute; top: 0; left: -40px;
+            width: 0; height: 0; border-style: solid;
+            border-width: 43px 40px 43px 0;
+            border-color: transparent #4a3224 transparent transparent;
+        }
+        .ribbon-header h1 { font-size: 48px; font-weight: bold; letter-spacing: 3px; margin: 0; }
+        .intro-section { margin-bottom: 25px; font-size: 22px; line-height: 1.5; }
+        .intro-section p { font-style: italic; font-weight: bold; margin-bottom: 10px; }
+        .intro-section ul { list-style: disc; margin-right: 35px; }
+        .intro-section ul ul { list-style: circle; margin-right: 35px; margin-top: 5px; }
+        .intro-section li { margin-bottom: 5px; }
+        .instructions-section { flex: 1; }
+        .instructions-section h2 { font-size: 32px; font-weight: bold; margin-bottom: 20px; }
+        .step { margin-bottom: 20px; font-size: 22px; line-height: 1.5; }
+        .step-title { font-weight: bold; margin-bottom: 5px; }
+        .step ul { list-style: disc; margin-right: 35px; margin-top: 5px; }
+        .step li { margin-bottom: 5px; }
+        .step ol { margin-right: 35px; margin-top: 8px; }
+        .step ol li { margin-bottom: 8px; }
+        .note { font-style: italic; margin-top: 15px; margin-bottom: 20px; }
+        .note strong { font-weight: bold; }
+        .subsection { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <button class="back-button" onclick="goBack()">
+        <span class="back-arrow">➡</span>
+        <span>واپس</span>
+    </button>
+
+    <div class="content-container">
+        <div class="ribbon-header">
+            <h1>ایم ایس سی عبوری ٹرانسکرپٹ</h1>
+        </div>
+
+        <div class="intro-section">
+            <p>براہ کرم نوٹ کریں کہ ماسٹرز سطح کی ٹرانسکرپٹ کے لیے پروسیسنگ کا وقت بیچلرز کے مقابلے میں زیادہ ہے کیونکہ اضافی تصدیقی مراحل شامل ہیں۔</p>
+            <ul>
+                <li><strong>پروسیسنگ کا وقت:</strong> 3 کاری دن</li>
+                <li><strong>فیس:</strong>
+                    <ul>
+                        <li>معمولی: 1000 روپے</li>
+                        <li>فوری: 1500 روپے</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="instructions-section">
+            <h2>مرحلہ وار ہدایات:</h2>
+
+            <div class="step">
+                <div><strong>مرحلہ 1:</strong> اپنی دستاویزات تیار کریں — یونیورسٹی سی ایم ایس (کیمپس مینجمنٹ سسٹم) میں لاگ ان کریں اور اپنا فیس چالان تیار کریں۔ آپ کو یہ پرنٹ کرنا ہوگا:</div>
+                <ul>
+                    <li>درخواست فارم۔</li>
+                    <li>فیس جمع رسید (چالان)۔</li>
+                </ul>
+            </div>
+
+            <div class="step">
+                <div><strong>مرحلہ 2:</strong> اسٹوڈنٹ سروس سینٹر (ایس ایس سی) جائیں۔ اپنا مکمل درخواست فارم اور ادا شدہ فیس رسید جمع کروائیں۔</div>
+            </div>
+
+            <div class="note">
+                <strong>نوٹ:</strong> یقینی بنائیں کہ آپ کی فیس رسید اس زمرے سے مطابقت رکھتی ہے جس کے لیے آپ درخواست دے رہے ہیں (معمولی بمقابلہ فوری)۔
+            </div>
+
+            <div class="step">
+                <div><strong>مرحلہ 3:</strong> (داخلی) جمع کرانے کے بعد، آپ کی درخواست درج ذیل داخلی تصدیقی مراحل سے گزرتی ہے (اس دوران آپ کو کچھ کرنے کی ضرورت نہیں):</div>
+                <ol>
+                    <li><span class="subsection">سیکریسی سیکشن:</span> آپ کے نتائج، نام اور گریڈز کو سرکاری رجسٹر سے سختی سے جانچا اور تصدیق کیا جاتا ہے۔ پھر دستاویز تیار کی جاتی ہے اور افسران کے ذریعے دوبارہ جانچی جاتی ہے۔</li>
+                    <li><span class="subsection">کنٹرولر امتحانات:</span> حتمی دستاویز کنٹرولر کے سرکاری دستخط کے لیے بھیجی جاتی ہے۔</li>
+                </ol>
+            </div>
+
+            <div class="step">
+                <div><strong>مرحلہ 4:</strong> پروسیسنگ کا وقت (3 کاری دن) مکمل ہونے کے بعد، اپنی دستخط شدہ ایم ایس سی عبوری ٹرانسکرپٹ حاصل کرنے کے لیے اسٹوڈنٹ سروس سینٹر (ایس ایس سی) واپس آئیں۔</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/navigation.js"></script>
+    <script>
+        const backButton = document.querySelector('.back-button');
+        backButton.addEventListener('touchstart', function() { this.style.opacity = '0.8'; });
+        backButton.addEventListener('touchend', function() { this.style.opacity = '1'; });
+    </script>
+</body>
+</html>

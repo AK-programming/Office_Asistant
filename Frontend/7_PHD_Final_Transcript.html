@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSc Final Transcript - Office Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 1920px;
+            height: 1080px;
+            background-color: #f5f5f5;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Back Button */
+        .back-button {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            background-color: #c98753;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 20px 50px;
+            font-size: 42px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        .back-button:hover {
+            background-color: #b5773f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .back-button:active {
+            transform: translateY(-1px);
+        }
+
+        .back-arrow {
+            font-size: 48px;
+            line-height: 1;
+        }
+
+        /* Content Container */
+        .content-container {
+            padding: 140px 80px 60px 80px;
+            max-width: 1800px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Ribbon Header */
+        .ribbon-header {
+            position: relative;
+            background: linear-gradient(135deg, #6b4f3a 0%, #5a3f2d 50%, #4a3224 100%);
+            color: white;
+            padding: 25px 50px;
+            margin-bottom: 30px;
+            display: inline-block;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .ribbon-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -40px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 43px 0 43px 40px;
+            border-color: transparent transparent transparent #4a3224;
+        }
+
+        .ribbon-header h1 {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            margin-bottom: 25px;
+            font-size: 22px;
+            line-height: 1.5;
+        }
+
+        .intro-section p {
+            font-style: italic;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .intro-section ul {
+            list-style: disc;
+            margin-left: 35px;
+        }
+
+        .intro-section ul ul {
+            list-style: circle;
+            margin-left: 35px;
+            margin-top: 5px;
+        }
+
+        .intro-section li {
+            margin-bottom: 5px;
+        }
+
+        /* Instructions Section */
+        .instructions-section {
+            flex: 1;
+        }
+
+        .instructions-section h2 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .step {
+            margin-bottom: 20px;
+            font-size: 22px;
+            line-height: 1.5;
+        }
+
+        .step-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .step ul {
+            list-style: disc;
+            margin-left: 35px;
+            margin-top: 5px;
+        }
+
+        .step li {
+            margin-bottom: 5px;
+        }
+
+        .step ol {
+            margin-left: 35px;
+            margin-top: 8px;
+        }
+
+        .step ol li {
+            margin-bottom: 8px;
+        }
+
+        .step ul ul {
+            list-style: circle;
+            margin-left: 35px;
+            margin-top: 5px;
+        }
+
+        .note {
+            font-style: italic;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .note strong {
+            font-weight: bold;
+        }
+
+        .subsection {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Back Button -->
+    <button class="back-button" onclick="goBack()">
+        <span class="back-arrow">⬅</span>
+        <span>Back</span>
+    </button>
+
+    <!-- Content Container -->
+    <div class="content-container">
+        <!-- Ribbon Header -->
+        <div class="ribbon-header">
+            <h1>PHD FINAL TRANSCRIPT</h1>
+        </div>
+
+        <!-- Introduction Section -->
+        <div class="intro-section">
+            <p>The Final Transcript requires comprehensive verification of all academic records, including clearance
+                status.</p>
+            <ul>
+                <li><strong>Processing Time:</strong> 2 Working Day</li>
+                <li><strong>Charges:</strong>
+                    <ul>
+                        <li>Ordinary: Rs. 1000/-</li>
+                        <li>Urgent: Rs. 1500/-</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Instructions Section -->
+        <div class="instructions-section">
+            <h2>STEP-BY-STEP INSTRUCTIONS:</h2>
+
+            <!-- Step 1 -->
+            <div class="step">
+                <div class="step-title">Step 1: Document Preparation & Submission</div>
+                <ol>
+                    <li>Generate your fee challan through CMS. and pay the fee (Ordinary or Urgent).</li>
+                    <li>Visit the Student Service Center (SSC).Submit your completed Application Form, Fee Deposited
+                        Receipt and all relevant documents like BOASAR Notification, clearance, defense examination
+                        Result.
+                    </li>
+                </ol>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step">
+                <div class="step-title">Step 2: Internal Verification & Clearance.</div>
+
+                <div class="note">The internal process focuses on comprehensive verification, including your research.
+                </div>
+                <ul>
+                    <li><strong>Secrecy Check:</strong> Staff verifies your Results, Name, Grades, and Research Title
+                        against the official Maintained Register.</li>
+                    <li><strong>CMS Processing:</strong> The system checks for any outstanding issues, including:
+                        <ul>
+                            <li>Official results declaration status.</li>
+                            <li>Final clearance status.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Transcript Preparation:</strong> The document is prepared, thoroughly checked, and sent
+                        for final approval.</li>
+                </ul>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step">
+                <div class="step-title">Step 3: Final Approval & Collection</div>
+                <ol>
+                    <li>The document is signed by the Controller of Examinations.</li>
+                    <li>After 2 working days, return to the Student Service Center (SSC) to collect your signed Final
+                        Transcript.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/navigation.js"></script>
+    <script>
+        // Touch feedback for back button
+        const backButton = document.querySelector('.back-button');
+        backButton.addEventListener('touchstart', function () {
+            this.style.opacity = '0.8';
+        });
+        backButton.addEventListener('touchend', function () {
+            this.style.opacity = '1';
+        });
+    </script>
+</body>
+
+</html>

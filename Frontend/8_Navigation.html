@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Campus Navigation</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0a1628;
+      color: white;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      background: linear-gradient(135deg, #003366, #004d99);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #00aaff;
+      flex-shrink: 0;
+    }
+
+    .top-bar h1 {
+      font-size: 20px;
+      color: #00ccff;
+      letter-spacing: 1px;
+    }
+
+    .back-btn {
+      background: #cc0000;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .back-btn:hover { background: #ff0000; }
+
+    /* MAIN LAYOUT */
+    .main {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* LEFT PANEL */
+    .side-panel {
+      width: 280px;
+      background: #0d1f3c;
+      padding: 15px;
+      overflow-y: auto;
+      border-right: 2px solid #003399;
+      flex-shrink: 0;
+    }
+
+    .side-panel h2 {
+      font-size: 16px;
+      color: #00ccff;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #003399;
+      padding-bottom: 8px;
+    }
+
+    /* KIOSK START BADGE */
+    .kiosk-badge {
+      background: linear-gradient(135deg, #004400, #006600);
+      border: 2px solid #00cc44;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kiosk-badge .icon { font-size: 22px; }
+
+    .kiosk-badge .label {
+      font-size: 12px;
+      color: #aaffbb;
+      line-height: 1.4;
+    }
+
+    .kiosk-badge .label strong {
+      display: block;
+      color: #00ff66;
+      font-size: 13px;
+    }
+
+    .select-label {
+      font-size: 13px;
+      color: #aaa;
+      margin-bottom: 5px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px;
+      background: #1a2e50;
+      color: white;
+      border: 1px solid #0055aa;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    select option {
+      background: #1a2e50;
+      padding: 6px;
+    }
+
+    /* GROUP HEADINGS inside select */
+    select optgroup {
+      color: #00aaff;
+      font-weight: bold;
+      background: #0d1f3c;
+    }
+
+    .nav-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #0055cc, #0077ff);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-bottom: 10px;
+      transition: background 0.2s;
+    }
+
+    .nav-btn:hover { background: linear-gradient(135deg, #0066dd, #0099ff); }
+
+    .clear-btn {
+      width: 100%;
+      padding: 9px;
+      background: #333;
+      color: #ccc;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 14px;
+      transition: background 0.2s;
+    }
+
+    .clear-btn:hover { background: #444; }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid #1e3a6e;
+      margin: 10px 0;
+    }
+
+    /* INSTRUCTIONS BOX */
+    .instructions {
+      background: #1a2e50;
+      border-left: 3px solid #00aaff;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #ccc;
+      line-height: 1.7;
+    }
+
+    .instructions .step { color: #00ccff; font-weight: bold; font-size: 12px; }
+
+    /* MAP CONTAINER */
+    #map {
+      flex: 1;
+      height: 100%;
+    }
+
+    /* INFO BAR */
+    .info-bar {
+      background: #003366;
+      padding: 8px 20px;
+      font-size: 14px;
+      color: #00ccff;
+      border-top: 2px solid #0055aa;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* Leaflet popup tweak */
+    .leaflet-popup-content-wrapper {
+      background: #0d1f3c;
+      color: #fff;
+      border: 1px solid #0055aa;
+      border-radius: 8px;
+    }
+
+    .leaflet-popup-tip { background: #0d1f3c; }
+    .leaflet-popup-content { color: #fff; font-size: 13px; }
+    .leaflet-popup-close-button { color: #aaa !important; }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <h1>🏫 Campus Navigation</h1>
+    <button class="back-btn" onclick="history.back()">← Back</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+
+    <!-- SIDE PANEL -->
+    <div class="side-panel">
+      <h2>📍 Find Your Way</h2>
+
+      <!-- Fixed Start: Kiosk -->
+      <div class="kiosk-badge">
+        <span class="icon">📟</span>
+        <div class="label">
+          <strong>📍 You Are Here</strong>
+          Kiosk — Main Entrance Area
+        </div>
+      </div>
+
+      <div class="select-label">Select Destination:</div>
+      <select id="endLocation">
+        <option value="">-- Choose a destination --</option>
+
+        <optgroup label="── Administrative ──">
+          <option value="vc_office">🏢 VC Office</option>
+          <option value="dean_mcea">🎓 Dean MCEA</option>
+          <option value="director_oric">📋 Director ORIC</option>
+          <option value="cms">🗂️ CMS (1st Floor)</option>
+          <option value="qec">✅ QEC (2nd Floor)</option>
+          <option value="examination">📝 Examination / Secrecy (1st Floor)</option>
+          <option value="boasar">📊 BOASAR (Board of Advanced Studies)</option>
+          <option value="scholarship">🎖️ Scholarship Office (Basement)</option>
+          <option value="jem">📁 JEM Office (Basement)</option>
+        </optgroup>
+
+        <optgroup label="── Academic / Labs ──">
+          <option value="dcse">💻 DCSE Main Office (2nd Floor)</option>
+          <option value="cisco_academy">🌐 Cisco Academy (2nd Floor)</option>
+          <option value="SID_Lab">🌐 SID Lab (2nd Floor)</option>
+          <option value="cdc">🧭 CDC – Career Development Center</option>
+          <option value="video_conf">🎥 Video Conference Hall</option>
+        </optgroup>
+
+        <optgroup label="── Services ──">
+          <option value="student_service">🎓 Student Service Center</option>
+          <option value="photostate">🖨️ Photostate Shop</option>
+        </optgroup>
+      </select>
+
+      <button class="nav-btn" onclick="showRoute()">🗺️ Show Route</button>
+      <button class="clear-btn" onclick="clearRoute()">✕ Clear Route</button>
+
+      <hr class="divider"/>
+
+      <div class="instructions">
+        <p class="step">How to use:</p>
+        <p>1️⃣ Your start is fixed at the <strong>Kiosk</strong></p>
+        <p>2️⃣ Select your destination above</p>
+        <p>3️⃣ Tap <strong>"Show Route"</strong></p>
+        <p>4️⃣ Follow the <span style="color:#00aaff">blue dashed</span> path</p>
+        <br/>
+        <p>📌 Tap any marker on the map for details</p>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div id="map"></div>
+
+  </div>
+
+  <!-- INFO BAR -->
+  <div class="info-bar" id="infoBar">
+    👆 Select a destination and tap "Show Route"
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // ============================================================
+    // MAP SETUP  —  campus satellite image as background
+    // Image: uet_map_pic.png  (693 × 567 px)
+    // ============================================================
+
+    var IMG_W = 693;
+    var IMG_H = 567;
+
+    var bounds = [[0, 0], [IMG_H, IMG_W]];
+
+    var map = L.map('map', {
+      crs: L.CRS.Simple,
+      minZoom: -2,
+      maxZoom: 3,
+      zoomSnap: 0.25
+    });
+
+    L.imageOverlay('assets/images/uet_map_pic.png', bounds).addTo(map);
+    map.fitBounds(bounds);
+
+    // ============================================================
+    // LOCATION COORDINATES  (updated by user)
+    // ============================================================
+
+    var locations = {
+
+      // ── Fixed start ──
+      kiosk: {
+        coords: [130, 230],
+        name:   "Kiosk — You Are Here",
+        icon:   "📟",
+        floor:  "1st Floor",
+        detail: "When you enter through the out gate, you'll find the Student Service Center where you found the kiosk. This is your starting point for navigation.",
+      },
+
+      // ── Administrative ──
+      vc_office: {
+        coords: [130, 520],
+        name:   "VC Office",
+        icon:   "🏢",
+        floor:  "1st Floor",
+        detail: "Vice Chancellor's Office",
+      },
+      dean_mcea: {
+        coords: [150, 520],
+        name:   "Dean MCEA",
+        icon:   "🎓",
+        floor:  "",
+        detail: "Dean of Mechanical, Civil, and Electrical Engineering",
+      },
+      director_oric: {
+        coords: [170, 520],
+        name:   "Director ORIC",
+        icon:   "📋",
+        floor:  "",
+        detail: "Director of Office of Research, Innovation, and Commercialization",
+      },
+      cms: {
+        coords: [465, 510],
+        name:   "CMS",
+        icon:   "🗂️",
+        floor:  "1st Floor",
+        detail: "Central Management System Office"
+      },
+      qec: {
+        coords: [465, 560],
+        name:   "QEC",
+        icon:   "✅",
+        floor:  "2nd Floor",
+        detail: "Quality Enhancement Cell"
+      },
+      examination: {
+        coords: [190, 520],
+        name:   "Examination / Secrecy",
+        icon:   "📝",
+        floor:  "1st Floor",
+        detail: "Examination Department and Secrecy Section"
+      },
+      boasar: {
+        coords: [400, 490],
+        name:   "BOASAR",
+        icon:   "📊",
+        floor:  "",
+        detail: "Board of Advanced Studies and Research"
+      },
+      scholarship: {
+        coords: [385, 490],
+        name:   "Scholarship Office",
+        icon:   "🎖️",
+        floor:  "Basement",
+        detail: "Scholarship and Financial Aid Office"
+      },
+      jem: {
+        coords: [370, 490],
+        name:   "JEM Office",
+        icon:   "📁",
+        floor:  "Basement",
+        detail: "Journalism and Media Office"
+      },
+
+      // ── Academic / Labs ──
+      dcse: {
+        coords: [260, 210],
+        name:   "DCSE Main Office",
+        icon:   "💻",
+        floor:  "2nd Floor",
+        detail: "Department of Computer Science and Engineering"
+      },
+      cisco_academy: {
+        coords: [230, 210],
+        name:   "Cisco Academy",
+        icon:   "🌐",
+        floor:  "2nd Floor",
+        detail: "Cisco Networking Academy"
+      },
+      SID_Lab: {
+        coords: [300, 300],
+        name:   "SID Lab",
+        icon:   "🌐",
+        floor:  "2nd Floor",
+        detail: "Software and Internet Development Lab"
+      },
+      cdc: {
+        coords: [415, 490],
+        name:   "CDC – Career Development Center",
+        icon:   "🧭",
+        floor:  "",
+        detail: "Career counseling and placement services"
+      },
+      video_conf: {
+        coords: [310, 410],
+        name:   "Video Conference Hall",
+        icon:   "🎥",
+        floor:  "",
+        detail: "Main hall for video conferencing and remote lectures"
+      },
+
+      // ── Services ──
+      student_service: {
+        coords: [110, 230],
+        name:   "Student Service Center",
+        icon:   "🎓",
+        floor:  "",
+        detail: "One-stop center for student services and inquiries"
+      },
+      photostate: {
+        coords: [480, 280],
+        name:   "Photostate Shop",
+        icon:   "🖨️",
+        floor:  "",
+        detail: "Photocopying and printing services for students"
+      }
+    };
+
+    // ============================================================
+    // MARKER ICONS
+    // ============================================================
+
+    function makeIcon(loc, isKiosk) {
+      var bg    = isKiosk ? '#006600' : '#003399';
+      var border= isKiosk ? '#00ff66' : '#00aaff';
+      var label = loc.name.split(' ').slice(0, 3).join(' ');
+      var html  = '<div style="background:' + bg + ';color:#fff;padding:3px 7px;border-radius:16px;'
+                + 'font-size:11px;white-space:nowrap;border:2px solid ' + border + ';'
+                + 'box-shadow:0 2px 6px rgba(0,0,0,0.6);pointer-events:none;">'
+                + loc.icon + ' ' + label
+                + '</div>';
+      return L.divIcon({ html: html, className: '', iconAnchor: [0, 12] });
+    }
+
+    // ============================================================
+    // ADD MARKERS
+    // ============================================================
+
+    var markers = {};
+
+    Object.keys(locations).forEach(function(key) {
+      var loc = locations[key];
+      var isKiosk = (key === 'kiosk');
+      var popupText = '<b>' + loc.icon + ' ' + loc.name + '</b>'
+              + (loc.floor  ? '<br/><span style="color:#aaa;font-size:12px">' + loc.floor  + '</span>' : '')
+              + (loc.detail ? '<br/><span style="color:#ccc;font-size:12px">' + loc.detail + '</span>' : '');
+
+      markers[key] = L.marker(loc.coords, { icon: makeIcon(loc, isKiosk) })
+        .addTo(map)
+        .bindPopup(popupText);
+    });
+
+    // ============================================================
+    // PREDEFINED WALKING PATHS
+    // All paths start from kiosk: [130, 230]
+    // ============================================================
+
+    var paths = {
+      // ── Administrative (right-side offices) ──
+      // kiosk [130,230] → vc_office [130,520]
+      "kiosk_vc_office":       [[130,230],[130,320],[130,420],[130,520]],
+
+      // kiosk [130,230] → dean_mcea [150,520]
+      "kiosk_dean_mcea":       [[130,230],[130,320],[130,420],[140,480],[150,520]],
+
+      // kiosk [130,230] → director_oric [170,520]
+      "kiosk_director_oric":   [[130,230],[130,320],[130,420],[150,480],[170,520]],
+
+      // kiosk [130,230] → examination [190,520]
+      "kiosk_examination":     [[130,230],[130,320],[140,400],[160,470],[190,520]],
+
+      // kiosk [130,230] → cms [465,510]
+      "kiosk_cms":             [[130,230],[200,280],[290,340],[370,400],[430,460],[465,510]],
+
+      // kiosk [130,230] → qec [465,560]
+      "kiosk_qec":             [[130,230],[200,280],[290,340],[370,400],[430,460],[465,510],[465,560]],
+
+      // kiosk [130,230] → boasar [400,490]
+      "kiosk_boasar":          [[130,230],[200,280],[290,340],[360,400],[400,490]],
+
+      // kiosk [130,230] → scholarship [385,490]
+      "kiosk_scholarship":     [[130,230],[200,280],[290,340],[350,400],[385,490]],
+
+      // kiosk [130,230] → jem [370,490]
+      "kiosk_jem":             [[130,230],[200,280],[290,340],[340,400],[370,490]],
+
+      // ── Academic / Labs ──
+      // kiosk [130,230] → dcse [260,210]
+      "kiosk_dcse":            [[130,230],[170,220],[210,215],[260,210]],
+
+      // kiosk [130,230] → cisco_academy [230,210]
+      "kiosk_cisco_academy":   [[130,230],[170,222],[200,215],[230,210]],
+
+      // kiosk [130,230] → SID_Lab [300,300]
+      "kiosk_SID_Lab":         [[130,230],[180,240],[230,260],[280,285],[300,300]],
+
+      // kiosk [130,230] → cdc [415,490]
+      "kiosk_cdc":             [[130,230],[200,280],[290,340],[360,410],[415,490]],
+
+      // kiosk [130,230] → video_conf [310,410]
+      "kiosk_video_conf":      [[130,230],[180,270],[230,320],[280,370],[310,410]],
+
+      // ── Services ──
+      // kiosk [130,230] → student_service [110,230]
+      "kiosk_student_service": [[130,230],[120,230],[110,230]],
+
+      // kiosk [130,230] → photostate [480,280]
+      "kiosk_photostate":      [[130,230],[220,240],[320,255],[410,265],[480,280]]
+    };
+
+    var currentLayers = [];
+
+    // ============================================================
+    // SHOW ROUTE
+    // ============================================================
+
+    function showRoute() {
+      var end = document.getElementById('endLocation').value;
+
+      if (!end) {
+        alert('Please select a destination!');
+        return;
+      }
+
+      clearRoute();
+
+      var pathKey = 'kiosk_' + end;
+      var waypoints = paths[pathKey] || [locations['kiosk'].coords, locations[end].coords];
+
+      // Draw path
+      var route = L.polyline(waypoints, {
+        color: '#00aaff',
+        weight: 5,
+        opacity: 0.9,
+        dashArray: '12, 6'
+      }).addTo(map);
+      currentLayers.push(route);
+
+      // Kiosk marker (green)
+      var startMarker = L.circleMarker(locations['kiosk'].coords, {
+        radius: 11, color: '#00ff66', fillColor: '#00ff66', fillOpacity: 1, weight: 2
+      }).addTo(map).bindPopup('<b>📟 You Are Here — Kiosk</b>').openPopup();
+      currentLayers.push(startMarker);
+
+      // Destination marker (red)
+      var endMarker = L.circleMarker(locations[end].coords, {
+        radius: 11, color: '#ff3300', fillColor: '#ff4422', fillOpacity: 1, weight: 2
+      }).addTo(map)
+        .bindPopup('<b>🏁 ' + locations[end].icon + ' ' + locations[end].name + '</b>'
+          + (locations[end].floor ? '<br/><span style="color:#ccc">' + locations[end].floor + '</span>' : ''));
+      currentLayers.push(endMarker);
+
+      // Zoom to fit route
+      map.fitBounds(route.getBounds(), { padding: [70, 70] });
+
+      // Info bar
+      document.getElementById('infoBar').innerHTML =
+        '📟 <b>From:</b> Kiosk &nbsp;➡️&nbsp; '
+        + locations[end].icon + ' <b>' + locations[end].name + '</b>'
+        + (locations[end].floor ? ' &nbsp;•&nbsp; ' + locations[end].floor : '')
+        + ' &nbsp;— Follow the <span style="color:#00aaff">blue dashed</span> path';
+    }
+
+    // ============================================================
+    // CLEAR ROUTE
+    // ============================================================
+
+    function clearRoute() {
+      currentLayers.forEach(function(l) { map.removeLayer(l); });
+      currentLayers = [];
+
+      // Re-add all building markers in case they were removed
+      Object.keys(markers).forEach(function(k) {
+        if (!map.hasLayer(markers[k])) map.addLayer(markers[k]);
+      });
+
+      document.getElementById('infoBar').textContent =
+        '👆 Select a destination and tap "Show Route"';
+    }
+
+  </script>
+
+</body>
+</html>
